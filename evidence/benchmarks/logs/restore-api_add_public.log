@@ -9,74 +9,97 @@ built openai/agents-extensions/readme/index
 built zh/openai/agents-extensions/readme/index
     ↳ dependency changed: generated/data/routes/zh/openai/agents-extensions/readme/index.json
 📦 4 files rebuilt successfully
-time taken: 0.508327 seconds
+time taken: 0.533382 seconds
 {
   "pipeline": "faithful",
   "project": "openai-agents-js",
-  "nift_bin": "/usr/local/bin/nift",
+  "nift_manifest": "r2",
   "assets": {
     "seconds": 0.001,
     "copied": 0
   },
-  "api_extract_seconds": 8.401,
-  "prepare_seconds": 1.718,
-  "prepare": {
-    "phase": "content",
-    "content": {
-      "pages": 5153,
-      "rendered": 5,
-      "skipped": 5148,
-      "api_files": 1253,
-      "api_rendered": 1,
-      "timings": {
-        "nav": 0.047,
-        "search_records": 0.117,
-        "render": 1.463,
-        "total": 1.467
-      }
+  "api_extract_seconds": 4.33,
+  "api": {
+    "changed": true,
+    "changed_groups": [
+      "extensions"
+    ],
+    "ran_outputs": [
+      "openai/agents-extensions",
+      "openai/agents-extensions/a2a"
+    ],
+    "api_files": 1253,
+    "timings": {
+      "extract_api": 4.088,
+      "total": 4.329
     }
   },
-  "nift_build_seconds": 0.513,
+  "prepare_seconds": 0.642,
+  "prepare": {
+    "pages": 5153,
+    "rendered": 4,
+    "skipped": 5149,
+    "api_files": 1253,
+    "api_rendered": 1,
+    "route_set_changed": true,
+    "english_changed": true,
+    "manifest_changed": true,
+    "search_locales": [
+      "en",
+      "ja",
+      "ko",
+      "zh"
+    ],
+    "timings": {
+      "nav": 0.0002,
+      "docs": 0.185,
+      "api_render": 0.119,
+      "search_records": 0.1268,
+      "total": 0.6395
+    }
+  },
   "prune": {
-    "seconds": 0.536,
+    "seconds": 0.609,
     "removed": 4
   },
+  "nift_build_seconds": 0.539,
   "search": {
-    "seconds": 0.149,
+    "seconds": 0.124,
     "records": {
       "en": 1288,
       "ja": 1288,
       "ko": 1288,
       "zh": 1288
     },
-    "bytes": 5418801
+    "bytes": 5414901,
+    "changed": true,
+    "skipped": false
   },
   "exports": {
-    "seconds": 0.601,
-    "urls": 5152
+    "seconds": 0.123,
+    "urls": 5152,
+    "skipped": false
   },
-  "total_seconds": 11.922,
-  "html_pages": 5153,
-  "output_bytes": 95197785
+  "total_seconds": 6.451
 }
 	Command being timed: "/root/campaign/repos/openai-agents-js/.venv/bin/python scripts/build.py"
-	User time (seconds): 17.93
-	System time (seconds): 2.72
-	Percent of CPU this job got: 165%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.45
+	User time (seconds): 8.24
+	System time (seconds): 2.02
+	Percent of CPU this job got: 157%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.53
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 615656
+	Maximum resident set size (kbytes): 696268
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 349052
-	Voluntary context switches: 20815
-	Involuntary context switches: 81
+	Minor (reclaiming a frame) page faults: 194469
+	Voluntary context switches: 13778
+	Involuntary context switches: 55
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 45736
+	File system outputs: 40048
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -187,3 +187,12 @@ pre code { white-space: pre; }
   body { background: #fff; color: #000; }
   .page-shell { display: block; }
 }
+
+.hero-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.2rem;align-items:center}
+.hero-code{min-width:0}.hero-code .tabs{margin:0}.hero-code .code-block{margin:0}.hero-code .tab-panel{padding:.5rem}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr}}
+
+.prose :not(pre) > code,.prose a,.doc-contents code,.doc-heading .doc-object-name,.source-link{overflow-wrap:anywhere;word-break:break-word}
+.prose li,.prose p,.prose td,.prose th{overflow-wrap:break-word}
+
+.toc-link{display:block;min-height:24px;line-height:1.5;padding-top:4px;padding-bottom:4px}

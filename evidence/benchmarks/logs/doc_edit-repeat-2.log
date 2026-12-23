@@ -1,0 +1,93 @@
++ /usr/local/bin/nift build
+Documentation preparation already completed.
+built guides/agents/index
+    ↳ dependency changed: generated/data/routes/guides/agents/index.json
+📦 1 file rebuilt successfully
+time taken: 0.532355 seconds
+{
+  "pipeline": "faithful",
+  "project": "openai-agents-js",
+  "nift_manifest": "r2",
+  "assets": {
+    "seconds": 0.001,
+    "copied": 0
+  },
+  "api_extract_seconds": 0.06,
+  "api": {
+    "changed": false,
+    "changed_groups": [],
+    "ran_outputs": [],
+    "api_files": 1253,
+    "timings": {
+      "total": 0.059
+    }
+  },
+  "prepare_seconds": 0.621,
+  "prepare": {
+    "pages": 5153,
+    "rendered": 1,
+    "skipped": 5152,
+    "api_files": 1253,
+    "api_rendered": 0,
+    "route_set_changed": false,
+    "english_changed": true,
+    "manifest_changed": true,
+    "search_locales": [
+      "en"
+    ],
+    "timings": {
+      "nav": 0.0002,
+      "docs": 0.357,
+      "api_render": 0.119,
+      "search_records": 0.0254,
+      "total": 0.6183
+    }
+  },
+  "prune": {
+    "seconds": 0.0,
+    "removed": 0,
+    "skipped": true
+  },
+  "nift_build_seconds": 0.538,
+  "search": {
+    "seconds": 0.025,
+    "records": {
+      "en": 1288,
+      "ja": null,
+      "ko": null,
+      "zh": null
+    },
+    "bytes": 5414901,
+    "changed": false,
+    "skipped": false
+  },
+  "exports": {
+    "seconds": 0.104,
+    "urls": 5152,
+    "skipped": false
+  },
+  "total_seconds": 1.431
+}
+	Command being timed: "/root/campaign/repos/openai-agents-js/.venv/bin/python scripts/build.py"
+	User time (seconds): 1.33
+	System time (seconds): 0.70
+	Percent of CPU this job got: 133%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 65336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 21954
+	Voluntary context switches: 9252
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 11288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

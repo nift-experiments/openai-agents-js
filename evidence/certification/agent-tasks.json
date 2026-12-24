@@ -1,0 +1,268 @@
+{
+  "project": "openai-agents-js",
+  "variant": "faithful",
+  "type": "scripted_agent_workflow_tasks",
+  "note": "Tooling wait times for controlled tasks; model thinking time and live agent token usage are not included.",
+  "base_build_seconds": 74.751,
+  "base_ok": true,
+  "tasks": {
+    "correct_and_expand_guide": {
+      "variants": [
+        "doc_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-correct_and_expand_guide/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 3.672,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/correct_and_expand_guide-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 16.234,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 19.908,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "add_documented_sdk_example": {
+      "variants": [
+        "doc_example"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-add_documented_sdk_example/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 4.466,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/add_documented_sdk_example-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 17.246,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 21.714,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "update_translated_guide": {
+      "variants": [
+        "translation_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-update_translated_guide/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 5.651,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/update_translated_guide-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 16.664,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 22.316,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "change_sdk_signature_and_docs": {
+      "variants": [
+        "api_signature_edit",
+        "api_docstring_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-change_sdk_signature_and_docs/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 9.601,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/change_sdk_signature_and_docs-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 15.046,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 24.649,
+      "files_modified": 2,
+      "passed": true,
+      "output_files": 5164
+    },
+    "introduce_public_api": {
+      "variants": [
+        "add_public_api"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-introduce_public_api/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 9.515,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/introduce_public_api-build.log"
+      },
+      "verify": {
+        "returncode": 1,
+        "seconds": 14.928,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": "verify.py baseline route/API-count failures expected for intentional new public API; all other checks passed",
+      "tooling_seconds": 24.446,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5168
+    },
+    "refactor_navigation_section": {
+      "variants": [
+        "template_change"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-refactor_navigation_section/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 4.233,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/refactor_navigation_section-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 15.152,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 19.387,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "resolve_cross_reference": {
+      "variants": [
+        "crossref_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-resolve_cross_reference/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 3.293,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/resolve_cross_reference-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 23.368,
+        "full_links": true
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 26.663,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "fix_accessibility_presentation": {
+      "variants": [
+        "accessibility_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-fix_accessibility_presentation/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 7.461,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/fix_accessibility_presentation-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 15.838,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 23.3,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    },
+    "coordinated_multifile_change": {
+      "variants": [
+        "doc_edit",
+        "translation_edit",
+        "api_docstring_edit"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-coordinated_multifile_change/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 10.028,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/coordinated_multifile_change-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 15.071,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 25.1,
+      "files_modified": 3,
+      "passed": true,
+      "output_files": 5164
+    },
+    "repair_interrupted_build": {
+      "variants": [
+        "interrupted"
+      ],
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js/.venv/bin/python",
+          "/root/campaign/nift-agent-tasks-r1de1v0j/task-repair_interrupted_build/scripts/build.py",
+          "--repair-outputs"
+        ],
+        "args": [
+          "--repair-outputs"
+        ],
+        "returncode": 0,
+        "seconds": 7.796,
+        "log": "/root/campaign/repos/openai-agents-js/evidence/benchmarks/agent-task-logs/repair_interrupted_build-build.log"
+      },
+      "verify": {
+        "returncode": 0,
+        "seconds": 15.902,
+        "full_links": false
+      },
+      "verify_accepted_with_expected_route_addition": null,
+      "tooling_seconds": 23.887,
+      "files_modified": 1,
+      "passed": true,
+      "output_files": 5164
+    }
+  },
+  "passed": true,
+  "median_tooling_seconds": 23.887
+}

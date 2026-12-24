@@ -83,7 +83,7 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
-RENDERER_VERSION = (sha256_file(ROOT / "scripts" / "mdrender.py") + sha256_file(ROOT / "scripts" / "prepare.py"))[:16]
+RENDERER_VERSION = hashlib.sha256((sha256_file(ROOT / "scripts" / "mdrender.py") + sha256_file(ROOT / "scripts" / "prepare.py")).encode()).hexdigest()[:16]
 
 
 def write_if_changed(path: Path, text: str) -> bool:
@@ -557,11 +557,58 @@ def canonical_url(route: str) -> str:
     return cfg.SITE_ORIGIN.rstrip("/") + cfg.BASE + route
 
 
+def unescape_typedoc_angles(text: str) -> str:
+    """TypeDoc escapes angle brackets as \< and \>; Python-Markdown leaves the backslash."""
+    out = []
+    fence = None
+    for line in text.splitlines(True):
+        stripped = line.lstrip()
+        m = re.match(r"(\`{3,}|~{3,})", stripped)
+        if m:
+            marker = m.group(1)[0]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            out.append(line)
+            continue
+        if fence is not None:
+            out.append(line)
+        else:
+            out.append(line.replace("\\<", "&lt;").replace("\\>", "&gt;"))
+    return "".join(out)
+
+
+HTML_TABLE_RE = re.compile(r"(<table\b[^>]*>)(.*?)(</table>)", re.S | re.I)
+HTML_CELL_RE = re.compile(r"(<(td|th)\b[^>]*>)(.*?)(</\2>)", re.S | re.I)
+
+
+def render_typedoc_html_tables(text: str) -> str:
+    """TypeDoc emits raw HTML tables containing Markdown in cells; render cell Markdown explicitly."""
+    if "<table" not in text.lower():
+        return text
+
+    def render_cell(m):
+        open_tag, tag, inner, close_tag = m.group(1), m.group(2), m.group(3), m.group(4)
+        stripped = inner.strip()
+        if not stripped:
+            return open_tag + inner + close_tag
+        rendered = markdown_to_html_safe(stripped)
+        return open_tag + "\n" + rendered.strip() + "\n" + close_tag
+
+    def render_table(m):
+        return m.group(1) + HTML_CELL_RE.sub(render_cell, m.group(2)) + m.group(3)
+
+    return HTML_TABLE_RE.sub(render_table, text)
+
+
 def write_api_body(rel: str, info: dict, route_lookup: dict) -> dict:
     from mdrender import extract_plain_text, markdown_to_html, process_headings, rewrite_html_links
     src = TYPEdoc_DIR / rel
     text = src.read_text(encoding="utf-8")
     meta, body = split_frontmatter(text)
+    body = unescape_typedoc_angles(body)
+    body = render_typedoc_html_tables(body)
     html = markdown_to_html_safe(body)
     html = rewrite_html_links(html, rel, "en", route_lookup, cfg.MODE, cfg.BASE, cfg.LOCALES)
     html, headings = process_headings(html)

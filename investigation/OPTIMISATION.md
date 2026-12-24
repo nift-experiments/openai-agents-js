@@ -32,3 +32,8 @@ Baseline functionality was established first: exact route inventory, content/API
 ## Residual limits
 
 TypeScript/TypeDoc remains the dominant cold/API cost and keeps the TypeScript toolchain necessary. Sampled aggregate memory and single-process max RSS are distinct metrics. The agent variant targets payload/maintenance compactness rather than faster render. No Nift core changes were made; all experiments are independent of OpenAI.
+
+
+## Certification results (10-repetition campaign, 2026-12-24)
+
+Warm full median 5.83 s (5.51–6.49); no-change 1.46 s; guide edit 3.25 s; translation 3.13 s; SDK docstring/signature 8.23/8.51 s. Added output-stat/hash marker recovery, `--verify-outputs`/`--repair-outputs`, list-parsing/table-renderer/docstring/overload/alias fixes, semantic verification, differential and agent-task harnesses. Raw data: `evidence/benchmarks/certification.json` and `evidence/certification/`.
